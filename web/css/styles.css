@@ -1,0 +1,96 @@
+html {
+  background-color: rgb(15, 10, 10);
+}
+body {
+  background: linear-gradient(rgb(33, 37, 41), #0009) ;
+}
+.navnav{
+  background-color: linear-gradient(rgb(33, 37, 41), #0009) ;
+
+}
+.navbar-brand {
+  background-image: img();
+}
+.card img {
+  background-color: rgb(31, 31, 33);
+  height: 200px;
+  object-fit: cover;
+}
+.mb-4 {
+  
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+
+}
+#mb-3t {
+  color: rgb(21, 21, 21);
+  font-style: italic;
+}
+.titu {
+  font-family: Arial, Helvetica, sans-serif;
+  text-align: center;
+  font-size: 4em;
+  background: linear-gradient(90deg, #00f5ff, #3a86ff, #c804fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0, 255, 255, 0.70);
+  text-shadow:
+    0 0 6px rgba(0, 245, 255, 0.45),
+    0 0 14px rgba(58, 134, 255, 0.35),
+    0 0 26px rgba(209, 20, 215, 0.70);
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.card-body {
+
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: aliceblue;
+  background-color: rgba(0, 0, 0, 0.711);
+  box-shadow: 2px 2px 10px 1px rgba(212, 24, 24, 0.436);
+  border: 2px solid black;
+
+}
+.card-title {
+
+  font-size: 1.5em;
+}
+.col-md-7, #commentsList, .mb-3 {
+  color: aliceblue;
+}
+.text-muted, .bs-secondary-color {
+  background-color: rgba(255, 255, 255, 0);
+  color: white;
+
+}
+.titus {
+  background-color: gray;
+}
+.btn-secondary {
+  background-color: black;
+  box-shadow: 2px 2px 10px 1px rgba(3, 247, 239, 0.686);
+}
+h4 {
+  color: aliceblue;
+}
+#commentForm {
+  background-color: rgba(163, 160, 160, 0.956);
+}
+.deviceList {
+  background: black;
+}
+#commentName, #commentText, #commentRating{
+  background-color: #444;
+  color:aliceblue;
+}
+.btn-primary, .btn-outline-secondary {
+  background-color: rgb(63, 94, 140);
+  border-bottom-color: rgb(26, 39, 60);
+  box-shadow: 2px 2px 10px 1px rgba(7, 30, 240, 0.592);
+}
+
+.btn-outline-light {
+  box-shadow: 2px 2px 10px 3px rgba(247, 2, 218, 0.592);
+}
+.btn-outline-secondary {
+  color: white;
+}
