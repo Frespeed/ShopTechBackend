@@ -1,6 +1,6 @@
-=========================================================
+==========================================================
 PROYECTO: BACK-END SHOPTECH (Arquitectura MVC)
-=========================================================
+==========================================================
 
 1. DESCRIPCIÓN GENERAL
 Este proyecto implementa el Back-end para la tienda de dispositivos tecnológicos ShopTech. Se ha desarrollado utilizando una arquitectura MVC (Modelo-Vista-Controlador),
