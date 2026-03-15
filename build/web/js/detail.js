@@ -2,10 +2,10 @@ const detailContainer = document.getElementById("deviceDetail");
 const commentsList = document.getElementById("commentsList");
 const commentForm = document.getElementById("commentForm");
 
-// La ruta hacia tu mesero de Java
+
 const URL_API = 'http://localhost:8080/ShopTechBackend/DispositivosServlet';
 
-// Obtenemos el ID de la URL (ej: detail.html?id=2)
+
 function getDeviceIdFromURL() {
   const params = new URLSearchParams(window.location.search);
   return parseInt(params.get("id"));
@@ -13,14 +13,12 @@ function getDeviceIdFromURL() {
 
 const deviceId = getDeviceIdFromURL();
 
-// ==========================================
-// 1. Leer el dispositivo desde el Servidor Java
-// ==========================================
+
 function renderDetail() {
   fetch(URL_API)
     .then(respuesta => respuesta.json())
     .then(lista => {
-        // Buscamos en la lista que nos dio Java el dispositivo exacto
+        
         const device = lista.find(d => d.id === deviceId);
 
         if (!device) {
@@ -28,7 +26,7 @@ function renderDetail() {
           return;
         }
 
-        // Pintamos el HTML con las variables del Modelo de Java (imagen, nombre, precio, etc.)
+        
         detailContainer.innerHTML = `
           <div class="col-md-5">
             <img src="${device.imagen}" class="img-fluid rounded shadow" alt="${device.nombre}">
@@ -49,9 +47,7 @@ function renderDetail() {
     });
 }
 
-// ==========================================
-// 2. Sistema de Comentarios (Mantenido en LocalStorage)
-// ==========================================
+
 function getCommentsKey() {
   return `comments_device_${deviceId}`;
 }
@@ -96,14 +92,14 @@ commentForm.addEventListener("submit", (e) => {
   };
 
   const comments = loadComments();
-  comments.unshift(newComment); // Lo ponemos al principio de la lista
+  comments.unshift(newComment); 
   saveComments(comments);
 
   commentForm.reset();
   renderComments();
 });
 
-// Arrancamos los motores
+
 renderDetail();
 renderComments();
 

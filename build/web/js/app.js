@@ -3,20 +3,18 @@ const searchInput = document.getElementById("searchInput");
 const brandFilter = document.getElementById("brandFilter");
 const sortSelect = document.getElementById("sortSelect");
 
-// Nuestra nueva "memoria RAM" local. Aquí guardaremos lo que el mesero de Java nos traiga.
+
 let dispositivosGlobales = []; 
 
-// ==========================================
-// 1. EL TELÉFONO ROJO: Conectando con Java
-// ==========================================
+
 function cargarDispositivosDesdeServidor() {
-    // Usamos fetch() para hacer una petición GET a tu Servlet en Tomcat
+    
     fetch('http://localhost:8080/ShopTechBackend/DispositivosServlet')
-        .then(respuesta => respuesta.json()) // Tomcat nos responde en texto, lo convertimos a JSON
+        .then(respuesta => respuesta.json()) 
         .then(datosRecibidos => {
-            dispositivosGlobales = datosRecibidos; // Guardamos los datos en la variable global
-            loadBrands(); // Construimos el filtro de marcas
-            renderDevices(dispositivosGlobales); // Pintamos las tarjetas en la pantalla
+            dispositivosGlobales = datosRecibidos; 
+            loadBrands(); 
+            renderDevices(dispositivosGlobales); 
         })
         .catch(error => {
             console.error("Falla catastrófica al contactar la base de datos:", error);
@@ -24,13 +22,11 @@ function cargarDispositivosDesdeServidor() {
         });
 }
 
-// ==========================================
-// 2. Extraer marcas únicas para el filtro
-// ==========================================
+
 function loadBrands() {
     brandFilter.innerHTML = '<option value="">Todas las marcas</option>';
     
-    // Ojo: Usamos "marca" porque así lo llamaste en tu clase Dispositivo.java
+    
     const brands = [...new Set(dispositivosGlobales.map(device => device.marca))]; 
 
     brands.forEach(brand => {
@@ -41,9 +37,7 @@ function loadBrands() {
     });
 }
 
-// ==========================================
-// 3. Pintar el HTML de las tarjetas
-// ==========================================
+
 function renderDevices(lista) {
     deviceList.innerHTML = "";
 
@@ -53,10 +47,7 @@ function renderDevices(lista) {
     }
 
     lista.forEach(device => {
-        // Nota: Cambiamos las variables para que coincidan con los atributos de tu modelo Java
-        // device.image -> device.imagen
-        // device.price -> device.precio
-        // device.name -> device.nombre
+        
         deviceList.innerHTML += `
             <div class="col-md-4 mb-4">
                 <div class="card">
@@ -73,9 +64,7 @@ function renderDevices(lista) {
     });
 }
 
-// ==========================================
-// 4. El motor de búsqueda y filtros
-// ==========================================
+
 function filterDevices() {
     let filtrados = [...dispositivosGlobales];
 
@@ -96,18 +85,18 @@ function filterDevices() {
     }
 
     if (sortValue === "date") {
-        // Comparamos por el atributo fechaLanzamiento de Java
+        
         filtrados.sort((a, b) => new Date(b.fechaLanzamiento) - new Date(a.fechaLanzamiento));
     }
 
     renderDevices(filtrados);
 }
 
-// Escuchamos los cambios en los inputs
+
 searchInput.addEventListener("input", filterDevices);
 brandFilter.addEventListener("change", filterDevices);
 sortSelect.addEventListener("change", filterDevices);
 
-// Al cargar la página, llamamos inmediatamente al servidor
+
 cargarDispositivosDesdeServidor();
 
