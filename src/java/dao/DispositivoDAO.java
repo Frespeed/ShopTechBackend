@@ -22,7 +22,7 @@ public class DispositivoDAO {
 
         String sql = "SELECT d.*, c.nombre AS categoria "
                 + "FROM dispositivos d "
-                + "INNER JOIN categorias c ON d.categoria_id = c.id "
+                + "left JOIN categoria c ON d.categoria_id = c.id "
                 + "ORDER BY d.id DESC";
 
         try {
