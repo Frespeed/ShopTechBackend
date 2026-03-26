@@ -96,18 +96,29 @@ public class DispositivosServlet extends HttpServlet {
             Part filePart = request.getPart("imagen");
             String fileName = filePart.getSubmittedFileName();
 
-            String ruta = getServletContext().getRealPath("/smart-devices/assets/img/") + fileName;
+            if (fileName != null && !fileName.isEmpty()) {
 
-            filePart.write(ruta);
+                String ruta = getServletContext().getRealPath("/smart-devices/assets/img/") + "/" + fileName;
 
-            d.setImagen("smart-devices/assets/img/" + fileName);
+                filePart.write(ruta);
 
-            dao.agregar(d);
+                d.setImagen("smart-devices/assets/img/" + fileName);
 
-            response.getWriter().write("Dispositivo guardado correctamente");
-        }
+            } else {
 
-        // ============================
+                d.setImagen("smart-devices/assets/img/default.png");
+
+            }
+
+            boolean ok = dao.agregar(d);
+
+            if (ok) {
+                response.getWriter().write("Dispositivo guardado correctamente");
+            } else {
+                response.getWriter().write("Error al guardar el dispositivo");
+            }
+
+        } // ============================
         // ACTUALIZAR
         // ============================
         else if ("actualizar".equals(accion)) {
@@ -139,9 +150,7 @@ public class DispositivosServlet extends HttpServlet {
             dao.actualizar(d);
 
             response.getWriter().write("Dispositivo actualizado correctamente");
-        }
-
-        // ============================
+        } // ============================
         // ELIMINAR
         // ============================
         else if ("eliminar".equals(accion)) {
@@ -151,9 +160,7 @@ public class DispositivosServlet extends HttpServlet {
             dao.eliminar(id);
 
             response.getWriter().write("Dispositivo eliminado correctamente");
-        }
-
-        else {
+        } else {
 
             response.getWriter().write("Accion no valida");
         }

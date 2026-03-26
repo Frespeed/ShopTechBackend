@@ -75,6 +75,8 @@ public class CategoriaServlet extends HttpServlet {
 
                 Categoria c = new Categoria();
                 c.setNombre(request.getParameter("nombre"));
+                
+                
 
                 dao.agregar(c);
 

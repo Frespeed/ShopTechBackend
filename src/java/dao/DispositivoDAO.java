@@ -63,6 +63,16 @@ public class DispositivoDAO {
         String sql = "INSERT INTO dispositivos "
                 + "(nombre, marca, precio, fecha_lanzamiento, descripcion, imagen, categoria_id) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        
+         System.out.println("----- DATOS A INSERTAR -----");
+        System.out.println("Nombre: " + d.getNombre());
+        System.out.println("Marca: " + d.getMarca());
+        System.out.println("Precio: " + d.getPrecio());
+        System.out.println("Fecha: " + d.getFechaLanzamiento());
+        System.out.println("Descripcion: " + d.getDescripcion());
+        System.out.println("Imagen: " + d.getImagen());
+        System.out.println("Categoria ID: " + d.getCategoriaId());
+        
 
         try {
 
